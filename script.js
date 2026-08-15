@@ -129,6 +129,7 @@ function playGame () {
         console.log("Round " + round + " Result: " + roundResult)
         console.log("Current human score: " + humanScore)
         console.log("Current computer score: " + computerScore)
+        alert("Round " + round + " Result: " + roundResult + "\nCurrent human score: " + humanScore + "\nCurrent computer score: " + computerScore)
         round++
     }
 
@@ -145,6 +146,7 @@ function playGame () {
     }
 
     console.log(finalResultText)
+    alert(finalResultText)
 }
 
 let gameResult = playGame()
