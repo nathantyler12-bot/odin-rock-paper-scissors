@@ -14,21 +14,11 @@ function computerChoice(num) {
     return result
 }
 
-
-//Step 2
-//Gather human's choice
-//Create a variable to store selection (getHumanChoice)
-
-
-
-
-//Step 3
 //Declare the players score variables
 //Create two new variables named humanScore and computerScore globally = 0
 let humanScore = 0
 let computerScore = 0
 
-//Step 4
 //Create a new function called playRound with two parameters humanChoice and computerChoice
 //humanChoice should be case-insensitive
 //console.log with win/lose announcement and why
@@ -73,11 +63,7 @@ function playRound (humanChoice, computerChoice) {
     console.log(result)
 }
 
-//Step 5
-//create a new function called playGame
-//Move playRound and score variables to be declared in playGame
-//call playRound 5 times
-
+//play until a player hits a score of 5
 let round = 1
 
 function playGame () {
