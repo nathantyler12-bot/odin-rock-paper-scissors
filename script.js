@@ -70,6 +70,7 @@ function playRound (humanChoice, computerChoice) {
     return result
     return humanScore
     return computerScore
+    console.log(result)
 }
 
 //Step 5
@@ -80,73 +81,13 @@ function playRound (humanChoice, computerChoice) {
 let round = 1
 
 function playGame () {
-    function playRound (humanChoice, computerChoice) {
-        let result;
-        if (humanChoice.toLowerCase() === 'rock') {
-            if (computerChoice === 'rock') {
-                result = "It's a tie! You both chose Rock."
-            } else if (computerChoice === 'scissors') {
-                result = "You win! Rock beats Scissors."
-                humanScore++
-            } else {
-                result = "You lose! Paper beats Rock."
-                computerScore++
-            }
-        } else if (humanChoice.toLowerCase() === 'scissors') {
-            if (computerChoice === 'rock') {
-                result = "You lose! Rock beats Scissors."
-                computerScore++
-            } else if (computerChoice === 'scissors') {
-                result = "It's a tie! You both chose Scissors."
-            } else {
-                result = "You win! Scissors beats Paper."
-                humanScore++
-            }
-        } else {
-            if (computerChoice === 'rock') {
-                result = "You win! Paper beats Rock."
-                humanScore++
-            } else if (computerChoice === 'scissors') {
-                result = "You lose! Scissors beats Paper."
-                computerScore++
-            } else {
-                result = "It's a tie! You both chose Paper."
-            }
-        }
-        return result
-        return humanScore
-        return computerScore
-    }
-    
-    while (round <= 5) {
-        let getComputerChoice = computerChoice (randomnumber)
-        console.log(getComputerChoice)
+    let getComputerChoice = computerChoice (randomnumber)
+    console.log(getComputerChoice)
 
-        let getHumanChoice = prompt("Select rock, paper, or scissors")
-        console.log(getHumanChoice)
+    let getHumanChoice = prompt("Select rock, paper, or scissors")
+    console.log(getHumanChoice)
 
-        let roundResult = playRound(getHumanChoice,getComputerChoice)
-        console.log("Round " + round + " Result: " + roundResult)
-        console.log("Current human score: " + humanScore)
-        console.log("Current computer score: " + computerScore)
-        alert("Round " + round + " Result: " + roundResult + "\nCurrent human score: " + humanScore + "\nCurrent computer score: " + computerScore)
-        round++
-    }
-
-    let finalResultText
-
-    if (round = 5) {
-        if (humanScore > computerScore) {
-            finalResultText = "You won!"
-        } else if (computerScore > humanScore) {
-            finalResultText = "You lost!"
-        } else {
-            finalResultText = "It's a tie. Whomp whomp."
-        }
-    }
-
-    console.log(finalResultText)
-    alert(finalResultText)
+    let roundResult = playRound(getHumanChoice,getComputerChoice)
 }
 
 let gameResult = playGame()
