@@ -22,7 +22,8 @@ let computerScore = 0
 const rockButton = document.querySelector("#rockButton")
 const paperButton = document.querySelector("#paperButton")
 const scissorsButton = document.querySelector("#scissorsButton")
-
+const humanScoreDisplay = document.querySelector("#humanScore")
+const computerScoreDisplay = document.querySelector("#comScore")
 
 //Create a new function called playRound with two parameters humanChoice and computerChoice
 //humanChoice should be case-insensitive
@@ -77,6 +78,8 @@ paperButton.addEventListener("click", (event) => {
     let round = playRound("paper",getComputerChoice)
     console.log(round)
     console.log("You: " +humanScore + " / " + "Computer: " + computerScore)
+    humanScoreDisplay.textContent = humanScore
+    computerScoreDisplay.textContent = computerScore
 })
 
 rockButton.addEventListener("click", (event) => {
@@ -86,6 +89,8 @@ rockButton.addEventListener("click", (event) => {
     let round = playRound("rock",getComputerChoice)
     console.log(round)
     console.log("You: " +humanScore + " / " + "Computer: " + computerScore)
+    humanScoreDisplay.textContent = humanScore
+    computerScoreDisplay.textContent = computerScore
 })
     
 scissorsButton.addEventListener("click", () => {
@@ -95,4 +100,6 @@ scissorsButton.addEventListener("click", () => {
     let round = playRound("scissors",getComputerChoice)
     console.log(round)
     console.log("You: " +humanScore + " / " + "Computer: " + computerScore)
+    humanScoreDisplay.textContent = humanScore
+    computerScoreDisplay.textContent = computerScore
 })
