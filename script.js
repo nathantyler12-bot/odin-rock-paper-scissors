@@ -19,6 +19,11 @@ function computerChoice(num) {
 let humanScore = 0
 let computerScore = 0
 
+const rockButton = document.querySelector("#rockButton")
+const paperButton = document.querySelector("#paperButton")
+const scissorsButton = document.querySelector("#scissorsButton")
+
+
 //Create a new function called playRound with two parameters humanChoice and computerChoice
 //humanChoice should be case-insensitive
 //console.log with win/lose announcement and why
@@ -63,17 +68,18 @@ function playRound (humanChoice, computerChoice) {
     console.log(result)
 }
 
-//play until a player hits a score of 5
-let round = 1
+let getComputerChoice = computerChoice (randomnumber)
+console.log(getComputerChoice)
 
-function playGame () {
-    let getComputerChoice = computerChoice (randomnumber)
-    console.log(getComputerChoice)
+paperButton.addEventListener("click", () => {
+    playRound("paper",getComputerChoice)
+    console.log("ya clicked paper")
+})
 
-    let getHumanChoice = prompt("Select rock, paper, or scissors")
-    console.log(getHumanChoice)
-
-    let roundResult = playRound(getHumanChoice,getComputerChoice)
-}
-
-let gameResult = playGame()
+rockButton.addEventListener("click", () => {
+    playRound("rock",getComputerChoice)
+})
+    
+scissorsButton.addEventListener("click", () => {
+    playRound("scissors",getComputerChoice)
+})
