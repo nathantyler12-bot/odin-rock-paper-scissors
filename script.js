@@ -1,7 +1,7 @@
 //Step 1
 //Return the computer players selection of either rock, paper, or scissors
 //Create a variable to store selection (getComputerChoice)
-let randomnumber = Math.random()
+
 function computerChoice(num) {
     let result;
     if (num >=0 && num <=.33) {
@@ -68,18 +68,31 @@ function playRound (humanChoice, computerChoice) {
     console.log(result)
 }
 
-let getComputerChoice = computerChoice (randomnumber)
-console.log(getComputerChoice)
 
-paperButton.addEventListener("click", () => {
-    playRound("paper",getComputerChoice)
-    console.log("ya clicked paper")
+
+paperButton.addEventListener("click", (event) => {
+    console.log(event)
+    let randomnumber = Math.random()
+    let getComputerChoice = computerChoice(randomnumber)
+    let round = playRound("paper",getComputerChoice)
+    console.log(round)
+    console.log("You: " +humanScore + " / " + "Computer: " + computerScore)
 })
 
-rockButton.addEventListener("click", () => {
-    playRound("rock",getComputerChoice)
+rockButton.addEventListener("click", (event) => {
+    console.log(event)
+    let randomnumber = Math.random()
+    let getComputerChoice = computerChoice(randomnumber)
+    let round = playRound("rock",getComputerChoice)
+    console.log(round)
+    console.log("You: " +humanScore + " / " + "Computer: " + computerScore)
 })
     
 scissorsButton.addEventListener("click", () => {
-    playRound("scissors",getComputerChoice)
+    console.log(event)
+    let randomnumber = Math.random()
+    let getComputerChoice = computerChoice(randomnumber)
+    let round = playRound("scissors",getComputerChoice)
+    console.log(round)
+    console.log("You: " +humanScore + " / " + "Computer: " + computerScore)
 })
