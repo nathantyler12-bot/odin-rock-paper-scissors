@@ -24,6 +24,7 @@ const paperButton = document.querySelector("#paperButton")
 const scissorsButton = document.querySelector("#scissorsButton")
 const humanScoreDisplay = document.querySelector("#humanScore")
 const computerScoreDisplay = document.querySelector("#comScore")
+const resultMessage = document.querySelector("#result")
 
 //Create a new function called playRound with two parameters humanChoice and computerChoice
 //humanChoice should be case-insensitive
@@ -69,6 +70,13 @@ function playRound (humanChoice, computerChoice) {
     console.log(result)
 }
 
+function gameReset() {
+    humanScore = 0
+    computerScore = 0
+    humanScoreDisplay.textContent = humanScore
+    computerScoreDisplay.textContent = humanScore
+    resultMessage.textContent = ""
+}
 
 
 paperButton.addEventListener("click", (event) => {
@@ -80,6 +88,13 @@ paperButton.addEventListener("click", (event) => {
     console.log("You: " +humanScore + " / " + "Computer: " + computerScore)
     humanScoreDisplay.textContent = humanScore
     computerScoreDisplay.textContent = computerScore
+    resultMessage.textContent = "Round Result: "+ round
+    if (humanScore == 5 || computerScore == 5){
+        if (humanScore == 5) {
+            alert("You won! You beat the computer "+humanScore+" to "+computerScore)
+        } else alert ("You lost. Womp womp. The computer beat you "+computerScore+" to "+humanScore);
+        gameReset();
+    }
 })
 
 rockButton.addEventListener("click", (event) => {
@@ -91,6 +106,13 @@ rockButton.addEventListener("click", (event) => {
     console.log("You: " +humanScore + " / " + "Computer: " + computerScore)
     humanScoreDisplay.textContent = humanScore
     computerScoreDisplay.textContent = computerScore
+    resultMessage.textContent = "Round Result: "+ round
+    if (humanScore == 5 || computerScore == 5){
+        if (humanScore == 5) {
+            alert("You won! You beat the computer "+humanScore+" to "+computerScore)
+        } else alert ("You lost. Womp womp. The computer beat you "+computerScore+" to "+humanScore);
+        gameReset();
+    }
 })
     
 scissorsButton.addEventListener("click", () => {
@@ -102,4 +124,12 @@ scissorsButton.addEventListener("click", () => {
     console.log("You: " +humanScore + " / " + "Computer: " + computerScore)
     humanScoreDisplay.textContent = humanScore
     computerScoreDisplay.textContent = computerScore
+    resultMessage.textContent = "Round Result: "+ round
+    if (humanScore == 5 || computerScore == 5){
+        if (humanScore == 5) {
+            alert("You won! You beat the computer "+humanScore+" to "+computerScore)
+        } else alert ("You lost. Womp womp. The computer beat you "+computerScore+" to "+humanScore);
+        gameReset();
+    }
 })
+
